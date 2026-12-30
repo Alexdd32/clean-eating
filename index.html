@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>אכילה נקייה | לוח הרצפים שלי</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:4vh 4%;background:#0b1112;color:#eff6f3;font:16px Arial,sans-serif;--mint:#8af3b6;--line:#283536;color-scheme:dark}header,nav,section,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid var(--line);padding-bottom:20px}strong{letter-spacing:2px;color:var(--mint);font-size:14px}small,p,footer{color:#a4b7b4;font-size:14px;line-height:1.6}h1{font-size:clamp(32px,5vw,52px);margin:0 0 8px;letter-spacing:-1px}p{margin:0}section{padding:34px 0}button{font:inherit;color:inherit;background:#202c2e;border:0;border-radius:10px;padding:10px 15px;cursor:pointer}button:disabled{opacity:.36;cursor:default}button:enabled:hover{outline:2px solid var(--mint)}#today,.on{background:var(--mint);color:#092719;font-weight:bold}#today{padding:16px 26px;font-size:18px}#today.done{background:#1a3d30;color:var(--mint)}article,main{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}aside,figure{margin:0;padding:20px;background:#121c1e;border:1px solid var(--line);border-radius:16px}aside b{display:block;font-size:36px;margin-top:8px}aside:first-child b{color:var(--mint)}nav{margin:30px 0 16px;justify-content:start}nav b{font-size:22px}nav small{margin-inline-start:auto}figure.current{border-color:#529d7a}figcaption{margin-bottom:14px;font-weight:bold}figure div{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}div button{padding:0;aspect-ratio:1;border-radius:7px;font-size:14px}div small{font-size:12px}button.now{box-shadow:inset 0 0 0 2px var(--mint)}footer{margin:24px 0;flex-wrap:wrap}#msg{color:#ffbb90}@media(max-width:900px){main{grid-template-columns:repeat(2,1fr)}}@media(max-width:610px){main{grid-template-columns:1fr}section{display:block;padding:22px 0}#today{margin-top:16px;width:100%}aside{padding:12px 6px;text-align:center}aside small{font-size:12px}aside b{font-size:28px}article{gap:6px}nav small{font-size:12px}header small{font-size:12px}div button{font-size:16px}}
+</style>
+<header><strong dir="ltr">✳ CLEAN DAYS</strong><small id="date"></small></header>
+<section><div><h1>אכילה נקייה</h1><p id="hint"></p></div><button id="today"></button></section>
+<p id="msg" role="alert"></p><article aria-live="polite"><aside><small>רצף נוכחי</small><b id="run"></b></aside><aside><small>שיא אישי</small><b id="best"></b></aside><aside><small id="label"></small><b id="count"></b></aside></article>
+<nav><button id="prev" aria-label="שנה קודמת">→</button><b id="year"></b><button id="next" aria-label="שנה הבאה">←</button><small>לחיצה לסימון או לביטול</small></nav><main></main>
+<footer>הסימונים נשמרים בדפדפן הזה בלבד. ניקוי נתוני האתר ימחק אותם.<button id="backup">הורדת גיבוי ↓</button></footer>
+<script>
+const $=id=>document.getElementById(id), key='clean-eating.v1.', day=86400000;
+function localDay(){const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
+const yr=t=>new Date(t).getUTCFullYear(),fmt=(t,opt)=>new Date(t).toLocaleDateString('he-IL',{timeZone:'UTC',...opt});
+let now=localDay(),year=yr(now),marks=new Set();
+function error(){ $('msg').textContent='השמירה בדפדפן חסומה. יש לאפשר אחסון מקומי כדי לסמן ימים.' }
+function load(){try{marks=new Set(Object.keys(localStorage).filter(k=>k.startsWith(key)).map(k=>Number(k.slice(key.length))).filter(t=>Number.isInteger(t)&&t%day===0&&t<=now))}catch{error()}}
+function toggle(t){if(localDay()!==now){refresh();return}if(t>now)return;try{if(marks.has(t))localStorage.removeItem(key+t);else localStorage.setItem(key+t,'1')}catch{error();return}load();render()}
+function render(){const done=marks.has(now);let n=0,best=0,last=-Infinity,run=0,total=0;
+for(const t of [...marks].sort((a,b)=>a-b)){n=t-last===day?n+1:1;last=t;best=Math.max(n,best);if(yr(t)===year)total++}
+for(let t=done?now:now-day;marks.has(t);t-=day)run++;
+$('date').textContent=fmt(now,{dateStyle:'full'});$('today').textContent=done?'✓ סומן היום · ביטול':'×  אכלתי נקי היום';$('today').classList.toggle('done',done);$('hint').textContent=done?'היום כבר מסומן בלוח.':'אפשר לסמן גם ימים קודמים בלוח.';
+$('run').textContent=run;$('best').textContent=best;$('count').textContent=total;$('label').textContent='ימים ב־'+year;$('year').textContent=year;$('next').disabled=year>=yr(now);$('prev').disabled=year<=1900;
+const main=document.querySelector('main');main.replaceChildren();const current=new Date(now).getUTCMonth();
+for(let i=0;i<12;i++){const m=year===yr(now)?i<=current?current-i:12+current-i:11-i;const start=Date.UTC(year,m,1),end=Date.UTC(year,m+1,1),box=document.createElement('figure'),grid=document.createElement('div'),caption=document.createElement('figcaption');caption.textContent=fmt(start,{month:'long'});if(now>=start&&now<end){box.className='current';caption.textContent+=' · החודש'}box.append(caption,grid);main.append(box);
+for(const s of 'אבגדהוש'){let el=document.createElement('small');el.textContent=s;grid.append(el)}
+for(let t=start;t<end;t+=day){const el=document.createElement('button'),on=marks.has(t);if(t===start)el.style.gridColumnStart=new Date(t).getUTCDay()+1;el.textContent=on?'X':new Date(t).getUTCDate();el.title=fmt(t,{dateStyle:'long'});el.setAttribute('aria-label',el.title);el.setAttribute('aria-pressed',on);el.disabled=t>now;el.classList.toggle('on',on);el.classList.toggle('now',t===now);el.onclick=()=>{toggle(t);document.getElementById('d'+t)?.focus({preventScroll:true})};el.id='d'+t;grid.append(el)}}}
+$('today').onclick=()=>{year=yr(now);toggle(now)};$('prev').onclick=()=>{year--;render()};$('next').onclick=()=>{year++;render()};
+$('backup').onclick=()=>{const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(['date',...[...marks].map(t=>new Date(t).toISOString().slice(0,10)).sort()].join('\n'));a.download='clean-days.csv';a.click()};
+function refresh(){const d=localDay();if(d!==now){now=d;year=yr(now)}load();render()}
+window.addEventListener('storage',refresh);window.addEventListener('focus',refresh);setInterval(()=>{if(now!==localDay())refresh()},30000);refresh();
+</script></html>
