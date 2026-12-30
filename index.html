@@ -1,32 +1,187 @@
 <!doctype html>
-<html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>אכילה נקייה | לוח הרצפים שלי</title>
+<html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>אכילה נקייה ביחד</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:4vh 4%;background:#0b1112;color:#eff6f3;font:16px Arial,sans-serif;--mint:#8af3b6;--line:#283536;color-scheme:dark}header,nav,section,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid var(--line);padding-bottom:20px}strong{letter-spacing:2px;color:var(--mint);font-size:14px}small,p,footer{color:#a4b7b4;font-size:14px;line-height:1.6}h1{font-size:clamp(32px,5vw,52px);margin:0 0 8px;letter-spacing:-1px}p{margin:0}section{padding:34px 0}button{font:inherit;color:inherit;background:#202c2e;border:0;border-radius:10px;padding:10px 15px;cursor:pointer}button:disabled{opacity:.36;cursor:default}button:enabled:hover{outline:2px solid var(--mint)}#today,.on{background:var(--mint);color:#092719;font-weight:bold}#today{padding:16px 26px;font-size:18px}#today.done{background:#1a3d30;color:var(--mint)}article,main{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}aside,figure{margin:0;padding:20px;background:#121c1e;border:1px solid var(--line);border-radius:16px}aside b{display:block;font-size:36px;margin-top:8px}aside:first-child b{color:var(--mint)}nav{margin:30px 0 16px;justify-content:start}nav b{font-size:22px}nav small{margin-inline-start:auto}figure.current{border-color:#529d7a}figcaption{margin-bottom:14px;font-weight:bold}figure div{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}div button{padding:0;aspect-ratio:1;border-radius:7px;font-size:14px}div small{font-size:12px}button.now{box-shadow:inset 0 0 0 2px var(--mint)}footer{margin:24px 0;flex-wrap:wrap}#msg{color:#ffbb90}@media(max-width:900px){main{grid-template-columns:repeat(2,1fr)}}@media(max-width:610px){main{grid-template-columns:1fr}section{display:block;padding:22px 0}#today{margin-top:16px;width:100%}aside{padding:12px 6px;text-align:center}aside small{font-size:12px}aside b{font-size:28px}article{gap:6px}nav small{font-size:12px}header small{font-size:12px}div button{font-size:16px}}
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 16px;max-width:920px;background:#0b1215;color:#f1f7f6;font:16px Arial,sans-serif;color-scheme:dark}header,nav,.line,footer,.legend{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:30px;margin:4px 0 0}strong{color:#8ef3be;letter-spacing:2px;font-size:12px}button,input{font:inherit;color:inherit;background:#213037;border:none;border-radius:10px;padding:10px;cursor:pointer}button:enabled:hover,button:focus-visible{outline:2px solid #fff}button:disabled{opacity:.32;cursor:default}article{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}section,dialog{background:#142025;border:1px solid #2b393e;padding:16px;border-radius:16px;color:inherit;min-width:0}.p0{--person:#88efc2}.p1{--person:#bca6ff}i{font-style:normal;display:inline-grid;place-items:center;border-radius:50%;width:24px;height:24px;color:#101820;background:var(--person);font-weight:bold;font-size:14px}.name{color:var(--person);font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}.stats{display:flex;justify-content:space-between;margin-top:14px;text-align:center}.stats b{display:block;font-size:26px;margin-top:4px}small,footer,.legend,p{font-size:14px;color:#abc0c7}nav{justify-content:center;margin:16px 0}nav b{font-size:21px;min-width:155px;text-align:center}nav button{min-width:40px}main{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}main small{padding:4px}main div{background:#142025;border-radius:10px;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px}main span{grid-column:span 2;font-size:14px;font-weight:bold}main button{padding:0;height:31px;border-radius:6px;font-weight:bold;font-size:15px;color:var(--person);background:color-mix(in srgb,var(--person) 12%,#111d22)}.now{outline:2px solid #8ef3be}.future{opacity:.45}.clean,.plan,.miss{color:#0e1b1c!important;background:#80ebaf!important}.plan{background:#ffc274!important}.miss{background:#ff9397!important}.legend{justify-content:center;flex-wrap:wrap;margin:15px 0}.legend b{display:inline-block;padding:3px 6px;border-radius:5px}footer{border-top:1px solid #26363b;padding-top:12px}dialog{width:min(370px,92%)}dialog::backdrop{background:#05090dda}dialog button,dialog input{display:block;width:100%;margin-top:9px;padding:13px}dialog h2{font-size:21px;overflow-wrap:anywhere}input{cursor:text}#warning{color:#ffc274}
+@media(max-width:620px){body{padding:15px 8px}article{gap:6px;margin:14px 0}section{padding:10px 6px}.stats b{font-size:21px}small,.legend,footer{font-size:12px}main{gap:4px}main div{padding:4px 2px;gap:2px}main button{font-size:13px;height:34px}h1{font-size:24px}.name{font-size:16px}.line{gap:4px}footer button{white-space:nowrap}nav b{min-width:120px;font-size:18px}}
+
+#pick{width:min(540px,96%);max-height:92dvh;padding:20px;overflow:auto}#pick h2{margin:0 0 5px}#pick p{margin:6px 0;line-height:1.45}#pick fieldset{padding:0;border:none;margin:15px 0;min-width:0}#pick legend,#pick label{display:block;font-weight:bold;margin-bottom:6px}
+#pick .choices{display:flex;gap:4px;direction:ltr}#pick .choices label{flex:1;min-width:0;position:relative;margin:0;font-weight:normal}#pick .choices input{position:absolute;opacity:0;width:100%;height:100%;margin:0;inset:0;padding:0}#pick .choices span{border-radius:7px;display:grid;place-items:center;background:#23343b;font-size:15px;min-height:37px}#pick input:checked+span{background:#88efc2;color:#10231e;font-weight:bold}#pick input:focus-visible+span{outline:2px solid white}
+#pick .status{direction:rtl}#pick .status span{font-size:14px;text-align:center}#pick [value=miss]:checked+span{background:#ff9397}#pick [value=plan]:checked+span{background:#ffc274}
+textarea{display:block;background:#0c161a;color:inherit;border:1px solid #405258;width:100%;resize:vertical;font:16px Arial;line-height:1.4;padding:9px;border-radius:9px;margin:6px 0 12px}#pick .line{position:sticky;bottom:-20px;background:#142025;padding:6px 0 12px}#pick .line button{margin:0}#remove{color:#ffaaaa;background:none}#pick [hidden]{display:none}#pick #logError{color:#ffb399}
+@media(max-width:490px){#pick{padding:12px}#pick .choices{gap:2px}#pick .line{bottom:-12px}#pick .status span{font-size:12px}}
+
+.reward{width:100%;background:#0d181e;margin-top:14px;color:var(--person);font-size:14px;text-align:right;padding:11px}
+.reward em{font-style:normal;font-weight:bold}.reward small{font-size:12px}.steps{display:flex;gap:4px;margin:9px 0}.steps span{height:6px;flex:1;border-radius:6px;background:#314149}.steps .filled{background:var(--person)}
+#sparks,#cheer{position:fixed;pointer-events:none;z-index:4}#sparks{inset:0;width:100%;height:100%}#cheer{top:12%;left:50%;transform:translateX(-50%);border:1px solid #8ef3be;background:#14252afa;border-radius:17px;padding:18px;text-align:center;box-shadow:0 12px 54px #0008;width:min(360px,90%);overflow-wrap:anywhere;font-weight:bold;line-height:1.6;white-space:pre-line}
+#prizes li{padding:12px 0;border-top:1px solid #35484b;line-height:1.5}#prizes ul{list-style:none;padding:0}#prizes h2{overflow-wrap:anywhere}
+@media(max-width:510px){.reward{padding:8px;font-size:12px}.reward .line{flex-wrap:wrap}.reward small{font-size:11px}}
+#saved:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;margin-top:12px;border-radius:12px;background:#172c28;font-size:14px}#saved button,#pick #copyLog{background:#265446;color:#ceffea}#saved button{flex-shrink:0}#copyHint{display:block;text-align:center;margin-top:6px}
 </style>
-<header><strong dir="ltr">✳ CLEAN DAYS</strong><small id="date"></small></header>
-<section><div><h1>אכילה נקייה</h1><p id="hint"></p></div><button id="today"></button></section>
-<p id="msg" role="alert"></p><article aria-live="polite"><aside><small>רצף נוכחי</small><b id="run"></b></aside><aside><small>שיא אישי</small><b id="best"></b></aside><aside><small id="label"></small><b id="count"></b></aside></article>
-<nav><button id="prev" aria-label="שנה קודמת">→</button><b id="year"></b><button id="next" aria-label="שנה הבאה">←</button><small>לחיצה לסימון או לביטול</small></nav><main></main>
-<footer>הסימונים נשמרים בדפדפן הזה בלבד. ניקוי נתוני האתר ימחק אותם.<button id="backup">הורדת גיבוי ↓</button></footer>
+<header><div><strong dir="ltr">✳ CLEAN DAYS</strong><h1>אכילה נקייה ביחד</h1></div><button id="edit">עריכת שמות</button></header>
+<canvas id="sparks" hidden aria-hidden="true"></canvas><div id="cheer" role="status" hidden></div>
+<dialog id="prizes"><h2></h2><p>כל חמישה ימים נקיים ברצף מזכים בהצעה למתנה אישית. חריגה מתוכננת שומרת על ההתקדמות בלי להוסיף יום. פסילה או יום שחלף ללא דיווח מתחילים ספירה חדשה.</p><ul></ul><button onclick="this.closest('dialog').close()">סגירה</button></dialog>
+<div id="saved" hidden><span></span><button type="button">העתקה לוואטסאפ</button></div>
+<article></article><nav><button id="prev" aria-label="חודש קודם">→</button><b id="month"></b><button id="next" aria-label="חודש הבא">←</button><button id="today">היום</button></nav>
+<p id="warning" role="alert"></p><main></main>
+<div class="legend"><span><b class="clean">X</b> נקי</span><span><b class="plan">★</b> חריגה מתוכננת</span><span><b class="miss">×</b> פסילה</span><span>1 / 2 ללא דיווח</span></div>
+<p>לחצו על המספר של אחד המשתתפים ביום הרצוי כדי למלא או לערוך לוג יומי. חריגה מתוכננת שומרת על הרצף. פסילה מאפסת את רצף האכילה ושומרת על רצף הדיווח.</p>
+<footer>הלוגים גלויים לשני המשתתפים בדפדפן הזה בלבד. הגיבוי כולל את הטקסטים האישיים.<button id="backup">גיבוי CSV ↓</button></footer>
+<dialog id="pick" aria-labelledby="logTitle"><form id="daily">
+<h2 id="logTitle"></h2><small id="logDate"></small>
+<p id="prior" hidden>היום כבר סומן בעבר. אפשר להשלים את הלוג עכשיו.</p>
+<div id="ratings"></div>
+<label for="trigger">טריגר מרכזי</label><textarea required id="trigger" name="trigger" rows="2" placeholder="מה עורר את הדחף? אם לא היה, אפשר לכתוב ״אין״"></textarea>
+<label for="reflection">שאלה פתוחה · מה למדתי היום ומה ארצה לנסות?</label><textarea required id="reflection" name="reflection" rows="3" placeholder="אפשר לכתוב גם משפט אחד"></textarea>
+<p>כל השדות חובה · שני המשתתפים יכולים לקרוא את הלוג.</p>
+<p id="logError" role="alert"></p>
+<div class="line"><button class="clean" type="submit">שמירת לוג</button><button type="button" id="cancel">ביטול</button></div>
+<button type="button" id="copyLog">העתקת הלוג השמור לוואטסאפ</button><small id="copyHint" role="status"></small><button type="button" id="remove">הסרת דיווח ולוג</button></form></dialog>
+<dialog id="names"><form><h2>שמות המשתתפים</h2><label>משתתף 1<input required maxlength="24"></label><br><label>משתתף 2<input required maxlength="24"></label><button class="clean">שמירה</button><button type="button" onclick="this.closest('dialog').close()">ביטול</button></form></dialog>
 <script>
-const $=id=>document.getElementById(id), key='clean-eating.v1.', day=86400000;
-function localDay(){const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
-const yr=t=>new Date(t).getUTCFullYear(),fmt=(t,opt)=>new Date(t).toLocaleDateString('he-IL',{timeZone:'UTC',...opt});
-let now=localDay(),year=yr(now),marks=new Set();
-function error(){ $('msg').textContent='השמירה בדפדפן חסומה. יש לאפשר אחסון מקומי כדי לסמן ימים.' }
-function load(){try{marks=new Set(Object.keys(localStorage).filter(k=>k.startsWith(key)).map(k=>Number(k.slice(key.length))).filter(t=>Number.isInteger(t)&&t%day===0&&t<=now))}catch{error()}}
-function toggle(t){if(localDay()!==now){refresh();return}if(t>now)return;try{if(marks.has(t))localStorage.removeItem(key+t);else localStorage.setItem(key+t,'1')}catch{error();return}load();render()}
-function render(){const done=marks.has(now);let n=0,best=0,last=-Infinity,run=0,total=0;
-for(const t of [...marks].sort((a,b)=>a-b)){n=t-last===day?n+1:1;last=t;best=Math.max(n,best);if(yr(t)===year)total++}
-for(let t=done?now:now-day;marks.has(t);t-=day)run++;
-$('date').textContent=fmt(now,{dateStyle:'full'});$('today').textContent=done?'✓ סומן היום · ביטול':'×  אכלתי נקי היום';$('today').classList.toggle('done',done);$('hint').textContent=done?'היום כבר מסומן בלוח.':'אפשר לסמן גם ימים קודמים בלוח.';
-$('run').textContent=run;$('best').textContent=best;$('count').textContent=total;$('label').textContent='ימים ב־'+year;$('year').textContent=year;$('next').disabled=year>=yr(now);$('prev').disabled=year<=1900;
-const main=document.querySelector('main');main.replaceChildren();const current=new Date(now).getUTCMonth();
-for(let i=0;i<12;i++){const m=year===yr(now)?i<=current?current-i:12+current-i:11-i;const start=Date.UTC(year,m,1),end=Date.UTC(year,m+1,1),box=document.createElement('figure'),grid=document.createElement('div'),caption=document.createElement('figcaption');caption.textContent=fmt(start,{month:'long'});if(now>=start&&now<end){box.className='current';caption.textContent+=' · החודש'}box.append(caption,grid);main.append(box);
-for(const s of 'אבגדהוש'){let el=document.createElement('small');el.textContent=s;grid.append(el)}
-for(let t=start;t<end;t+=day){const el=document.createElement('button'),on=marks.has(t);if(t===start)el.style.gridColumnStart=new Date(t).getUTCDay()+1;el.textContent=on?'X':new Date(t).getUTCDate();el.title=fmt(t,{dateStyle:'long'});el.setAttribute('aria-label',el.title);el.setAttribute('aria-pressed',on);el.disabled=t>now;el.classList.toggle('on',on);el.classList.toggle('now',t===now);el.onclick=()=>{toggle(t);document.getElementById('d'+t)?.focus({preventScroll:true})};el.id='d'+t;grid.append(el)}}}
-$('today').onclick=()=>{year=yr(now);toggle(now)};$('prev').onclick=()=>{year--;render()};$('next').onclick=()=>{year++;render()};
-$('backup').onclick=()=>{const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(['date',...[...marks].map(t=>new Date(t).toISOString().slice(0,10)).sort()].join('\n'));a.download='clean-days.csv';a.click()};
-function refresh(){const d=localDay();if(d!==now){now=d;year=yr(now)}load();render()}
-window.addEventListener('storage',refresh);window.addEventListener('focus',refresh);setInterval(()=>{if(now!==localDay())refresh()},30000);refresh();
+const q=s=>document.querySelector(s),D=86400000,K='clean-eating.duo.',old='clean-eating.v1.',types=['clean','plan','miss',''],labels=['אכילה נקייה','חריגה מתוכננת','פסילה','ללא דיווח'],marks=['X','★','×'];
+function day(){let d=new Date;return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
+function move(t,n=0){let d=new Date(t);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1)}
+function format(t,opt){return new Date(t).toLocaleDateString('he-IL',{timeZone:'UTC',...opt})}
+let now=day(),month=move(now),data,names,logs;
+const dlg=q('#pick'),form=q('#daily');
+function options(key,label,items){
+let group=document.createElement('fieldset');
+group.innerHTML='<legend>'+label+'</legend><div class="choices '+(key==='status'?'status':'')+'">'+items.map(([value,text])=>'<label><input required type="radio" name="'+key+'" value="'+value+'"><span>'+text+'</span></label>').join('')+'</div>';
+q('#ratings').append(group)}
+options('status','עמידה באתגר',[['clean','כן'],['plan','חריגה מתוכננת'],['miss','לא']]);
+for(let [key,label] of [['hunger','רעב פיזי'],['urge','דחף לאכול'],['mood','מצב רגשי']]){
+options(key,label+' · '+(key==='mood'?'1 קשה עד 10 מצוין':'1 חלש עד 10 חזק'),Array.from({length:10},(_,i)=>[i+1,i+1]))}
+function messageFor(i,t){
+const r=logs[i][t],d=new Date(t),date=[d.getUTCDate(),d.getUTCMonth()+1,d.getUTCFullYear()].map(x=>String(x).padStart(2,'0')).join('.');
+return ['*לוג יומי: '+names[i]+'*','תאריך: '+date,'עמידה באתגר: '+({clean:'כן',plan:'חריגה מתוכננת',miss:'לא'})[r.status],'רעב פיזי: '+r.hunger,'דחף לאכול: '+r.urge,'מצב רגשי: '+r.mood,'טריגר מרכזי: '+r.trigger,'','*שאלה פתוחה:*',r.reflection].join('\n')
+}
+async function copyLog(i,t,target){
+if(!logs[i][t]){target.textContent='אין לוג שמור להעתקה';return}
+const text=messageFor(i,t);
+try{await navigator.clipboard.writeText(text);target.textContent='הועתק! אפשר להדביק בקבוצה.'}
+catch{target.textContent='העתיקו את הטקסט המסומן';const area=document.createElement('textarea');area.readOnly=true;area.value=text;target.append(area);area.select()}
+}
+function openLog(i,t){
+q('#copyLog').hidden=!logs[i][t];q('#copyHint').textContent='';
+q('#copyLog').onclick=()=>copyLog(i,t,q('#copyHint'));
+form.oninput=()=>{q('#copyLog').hidden=true;q('#copyHint').textContent='כדי להעתיק את השינויים יש לשמור את הלוג.'};
+const key=K+i+'.'+t, prev=data[i][t],record=logs[i][t];
+let before;try{before=localStorage.getItem(key)}catch{fail();return}
+form.reset();q('#logTitle').textContent='לוג יומי · '+names[i];q('#logDate').textContent=format(t,{dateStyle:'full'});
+q('#prior').hidden=!prev||!!record;q('#logError').textContent='';
+for(let [name,value] of Object.entries(record||{status:prev||''}))if(['status','hunger','urge','mood','trigger','reflection'].includes(name))form.elements.namedItem(name).value=value;
+function save(value){
+try{
+if(localStorage.getItem(key)!==before){q('#logError').textContent='הדיווח השתנה בלשונית אחרת. פתחו אותו מחדש.';return}
+const oldCount=awards(data[i]).dates.length;
+localStorage.setItem(key,value);dlg.close();render();
+q('#saved').hidden=!value;
+q('#saved span').textContent='הלוג של '+names[i]+' נשמר · '+format(t,{dateStyle:'short'});
+q('#saved button').onclick=()=>copyLog(i,t,q('#saved span'));
+if(prev!=='clean'&&data[i][t]==='clean')celebrate(i,oldCount)
+}catch{q('#logError').textContent='השמירה נכשלה. בדקו את הגדרות האחסון בדפדפן.'}}
+form.onsubmit=e=>{e.preventDefault();const report=Object.fromEntries(new FormData(form));
+for(let field of ['trigger','reflection']){report[field]=report[field].trim();if(!report[field]){q('#logError').textContent='נא למלא את שני שדות הטקסט.';form.elements.namedItem(field).focus();return}}
+save(JSON.stringify(report))};
+q('#cancel').onclick=()=>dlg.close();q('#remove').hidden=!prev;
+q('#remove').onclick=()=>{if(confirm('להסיר את הסימון ואת הלוג של '+names[i]+' ליום הזה?'))save('')};
+dlg.showModal();dlg.scrollTop=0
+}
+function fail(){q('#warning').textContent='לא ניתן לשמור בדפדפן הזה. בדקו את הגדרות האחסון.'}
+function load(){
+data=[{},{}];logs=[{},{}];names=['אלכס','משתתף 2'];
+try{
+for(let k of Object.keys(localStorage))if(k.startsWith(old)&&/^\d+$/.test(k.slice(old.length)))data[0][k.slice(old.length)]='clean';
+for(let i of [0,1]){
+names[i]=localStorage.getItem(K+'name'+i)||names[i];
+let prefix=K+i+'.';
+for(let k of Object.keys(localStorage))if(k.startsWith(prefix)){let t=Number(k.slice(prefix.length)),v=localStorage.getItem(k);if(t<=now&&t%D===0){
+if(types.includes(v))data[i][t]=v;
+else {try{let r=JSON.parse(v);if(types.slice(0,3).includes(r.status)){logs[i][t]=r;data[i][t]=r.status}}catch{continue}}}}
+}
+}catch{fail()}}
+function stats(a){
+let best=0,n=0,last=-Infinity;
+for(let t of Object.keys(a).map(Number).sort((a,b)=>a-b)){n=a[t]&&a[t]!=='miss'?(t-last===D?n+1:1):0;last=t;best=Math.max(best,n)}
+let start=a[now]?now:now-D,r=0,h=0;
+while(a[start-h*D])h++;
+while(a[start-r*D]&&a[start-r*D]!=='miss')r++;
+return [r,h,best]}
+const treats=['חצי שעה של מוזיקה וזמן לעצמי','יציאה לקפה במקום אהוב','ערב סרט לבחירתי','שעה לתחביב אהוב','טיול קצר למקום חדש','ספר חדש מרשימת הקריאה'];
+function awards(a){
+let count=0,last=-Infinity,dates=[];
+for(const t of Object.keys(a).map(Number).sort((a,b)=>a-b)){
+if(t-last!==D||!a[t]||a[t]==='miss')count=0;
+if(a[t]==='clean'&&++count===5){dates.push(t);count=0}
+last=t
+}
+return {dates,count:last<now-D?0:count}
+}
+function rewardCard(i){
+const {dates,count}=awards(data[i]),btn=document.createElement('button');
+btn.className='reward';
+btn.innerHTML='<span class="line"><em>🎁 המתנות שלי ('+dates.length+')</em><b dir="ltr">'+count+'/5</b></span><span class="steps">'+[0,1,2,3,4].map(n=>'<span class="'+(n<count?'filled':'')+'"></span>').join('')+'</span><small>'+(count===4?'עוד יום נקי אחד למתנה':'עוד '+(5-count)+' ימים נקיים למתנה')+'</small>';
+btn.onclick=()=>{
+q('#prizes h2').textContent='🎁 המתנות של '+names[i];
+const list=q('#prizes ul');list.replaceChildren();
+if(!dates.length)list.textContent='המתנה הראשונה מחכה אחרי חמישה ימים נקיים.';
+dates.forEach((t,n)=>{let li=document.createElement('li');li.textContent=format(t,{dateStyle:'short'})+' · '+treats[n%treats.length];list.prepend(li)});
+q('#prizes').showModal()
+};return btn
+}
+let frameId,toastId;
+function celebrate(i,oldCount){
+const num=awards(data[i]).dates.length,toast=q('#cheer'),canvas=q('#sparks');
+clearTimeout(toastId);cancelAnimationFrame(frameId);canvas.hidden=true;
+toast.textContent=names[i]+(num>oldCount?' · מתנה חדשה! 🎁\n'+treats[oldCount%treats.length]:' · עוד יום נקי! ✨');
+toast.hidden=false;toastId=setTimeout(()=>toast.hidden=true,num>oldCount?4800:2200);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const ctx=canvas.getContext('2d');if(!ctx)return;
+const w=innerWidth,h=innerHeight,dpr=Math.min(2,devicePixelRatio||1);
+canvas.width=w*dpr;canvas.height=h*dpr;canvas.hidden=false;ctx.scale(dpr,dpr);
+const colors=['#88efc2','#ffc86b','#bca6ff','#ff919d','#78d5ff'],particles=[];
+for(let b=0;b<(num>oldCount?6:3);b++){
+const x=w*[.24,.76,.5,.16,.84,.5][b],y=h*[.32,.34,.22,.48,.45,.35][b];
+for(let j=0;j<64;j++){
+let angle=Math.random()*Math.PI*2,speed=(.3+Math.random()*.7)*Math.min(350,w*.58);
+particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,delay:b*.24,life:.65+Math.random()*.55,color:colors[(b+j%2)%colors.length]})
+}}
+const start=performance.now();
+function draw(time){
+ctx.clearRect(0,0,w,h);let active=false;
+for(let p of particles){
+const t=(time-start)/1000-p.delay;if(t>=p.life)continue;active=true;if(t<0)continue;
+const travel=(1-Math.exp(-1.7*t))/1.7,px=p.x+p.vx*travel,py=p.y+p.vy*travel+110*t*t;
+ctx.strokeStyle=p.color;ctx.globalAlpha=1-t/p.life;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-p.vx*.035*Math.exp(-1.7*t),py-(p.vy*Math.exp(-1.7*t)+220*t)*.035);ctx.stroke()
+}
+if(active)frameId=requestAnimationFrame(draw);else canvas.hidden=true
+}
+frameId=requestAnimationFrame(draw)
+}
+function render(){
+load();q('article').replaceChildren();
+for(let i of [0,1]){
+let s=document.createElement('section');s.className='p'+i;
+s.innerHTML='<div class="line"><i>'+(i+1)+'</i><b class="name"></b></div><div class="stats">'+stats(data[i]).map((n,j)=>'<div><small>'+['רצף','דיווח','שיא'][j]+'</small><b>'+n+'</b></div>').join('')+'</div>';
+s.querySelector('.name').textContent=names[i];s.append(rewardCard(i));q('article').append(s)}
+q('#month').textContent=format(month,{year:'numeric',month:'long'});q('#next').disabled=month>=move(now);q('#prev').disabled=month<=Date.UTC(1900,0,1);
+let main=q('main');main.replaceChildren();
+for(let c of 'אבגדהוש'){let el=document.createElement('small');el.textContent=c;main.append(el)}
+for(let t=month;t<move(month,1);t+=D){
+let d=new Date(t),box=document.createElement('div');box.innerHTML='<span>'+d.getUTCDate()+'</span>';
+if(t===month)box.style.gridColumnStart=d.getUTCDay()+1;
+box.className=t===now?'now':t>now?'future':'';
+for(let i of [0,1]){
+let b=document.createElement('button'),v=data[i][t]||'',j=types.indexOf(v);
+b.className='p'+i+' '+v;b.disabled=t>now;b.textContent=marks[j]||i+1;
+let title=names[i]+' · '+format(t,{dateStyle:'long'});b.title=title+' · '+labels[j];b.setAttribute('aria-label',b.title);
+b.onclick=()=>openLog(i,t);box.append(b)}
+main.append(box)}}
+q('#prev').onclick=()=>{month=move(month,-1);render()};q('#next').onclick=()=>{month=move(month,1);render()};q('#today').onclick=()=>{now=day();month=move(now);render()};
+const fields=document.querySelectorAll('#names input');
+q('#edit').onclick=()=>{fields.forEach((el,i)=>el.value=names[i]);q('#names').showModal()};
+q('#names form').onsubmit=e=>{e.preventDefault();try{fields.forEach((el,i)=>localStorage.setItem(K+'name'+i,el.value.trim()||names[i]));render()}catch{fail()}q('#names').close()};
+function csv(v){let s=String(v??'');if(/^[\\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+q('#backup').onclick=()=>{let rows=['person,date,status,hunger,urge,mood,trigger,reflection'];data.forEach((a,i)=>{for(let t of Object.keys(a).sort())if(a[t]){let r=logs[i][t]||{};rows.push([i+1,new Date(+t).toISOString().slice(0,10),a[t],r.hunger,r.urge,r.mood,r.trigger,r.reflection].map(csv).join(','))}});let link=document.createElement('a');link.href='data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+rows.join('\n'));link.download='clean-days-duo.csv';link.click()};
+window.onstorage=()=>{q('#saved').hidden=true;render()};setInterval(()=>{if(now!==day()){now=day();month=move(now);render()}},30000);render()
 </script></html>
